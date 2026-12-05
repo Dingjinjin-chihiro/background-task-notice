@@ -24,4 +24,4 @@
 
 ## 在线访问
 
-启用 GitHub Pages 后，可通过仓库的 Pages 地址访问。
+https://dingjinjin-chihiro.github.io/background-task-notice/
