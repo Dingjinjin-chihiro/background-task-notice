@@ -6,6 +6,11 @@
 <meta name="theme-color" content="#090908" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23090908'/%3E%3Crect x='8' y='8' width='48' height='48' fill='none' stroke='%23ffb800' stroke-width='3'/%3E%3Ctext x='32' y='45' font-family='monospace' font-size='36' font-weight='bold' fill='%23ffb800' text-anchor='middle'%3E!%3C/text%3E%3C/svg%3E" />
 <title>此电脑正在处理后台任务 · 请勿碰触</title>
+<meta name="description" content="全屏滚动警示：此电脑正在处理后台任务，请勿碰触键盘、鼠标或电源。" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="此电脑正在处理后台任务 · 请勿碰触" />
+<meta property="og:description" content="全屏滚动警示：此电脑正在处理后台任务，请勿碰触键盘、鼠标或电源。" />
+<meta property="og:url" content="https://dingjinjin-chihiro.github.io/background-task-notice/" />
 <style>
   :root {
     --ink: #090908;
@@ -25,7 +30,7 @@
   }
 
   * { box-sizing: border-box; }
-  html, body { margin: 0; min-height: 100%; }
+  html, body { margin: 0; min-height: 100%; overscroll-behavior: none; }
   html { background: var(--ink); color-scheme: dark; }
   body {
     background: var(--ink);
@@ -286,6 +291,7 @@
     font-size: 9px;
     letter-spacing: .16em;
     color: var(--faint);
+    font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
@@ -324,7 +330,7 @@
   h1 {
     margin: 0;
     font-family: var(--sans);
-    font-size: clamp(38px, 9.4vw, 126px);
+    font-size: clamp(38px, 9.4vw, 144px);
     font-weight: 900;
     line-height: .94;
     letter-spacing: -.055em;
@@ -364,6 +370,7 @@
     line-height: 1.85;
     letter-spacing: .04em;
     color: var(--muted);
+    text-wrap: pretty;
   }
 
   /* ---------- right monitor ---------- */
@@ -371,7 +378,7 @@
     position: relative;
     align-self: center;
     justify-self: end;
-    width: min(100%, 326px);
+    width: min(100%, clamp(326px, 18vw, 352px));
     border-top: 1px solid var(--line-strong);
     border-bottom: 1px solid var(--line-strong);
     padding: clamp(16px, 2.2vh, 24px) 0;
@@ -585,9 +592,7 @@
     animation-duration: 24s;
     animation-direction: reverse;
   }
-  .ticker.is-paused .ticker__track,
   body.is-paused .ticker__track { animation-play-state: paused; }
-  .ticker.is-paused .live__dot,
   body.is-paused .live__dot,
   body.is-paused .status__dot,
   body.is-paused .radar__sweep,
@@ -606,7 +611,7 @@
     padding: 10px clamp(24px, 3.4vw, 62px) 13px;
     white-space: nowrap;
     font-family: var(--sans);
-    font-size: clamp(31px, 7.1vw, 134px);
+    font-size: clamp(31px, 7.4vw, 142px);
     font-weight: 900;
     line-height: .98;
     letter-spacing: -.055em;
@@ -638,7 +643,7 @@
     padding: 9px clamp(18px, 2.4vw, 38px);
     white-space: nowrap;
     font-family: var(--mono);
-    font-size: clamp(8px, .72vw, 10px);
+    font-size: clamp(8px, .8vw, 11px);
     letter-spacing: .19em;
     color: var(--muted);
   }
@@ -660,11 +665,12 @@
   }
   .footer__lock {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
+    gap: 4px 12px;
     min-width: 0;
     font-family: var(--mono);
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: .13em;
     color: var(--faint);
   }
@@ -682,7 +688,7 @@
   .footer__lock strong {
     font-family: var(--sans);
     font-weight: 700;
-    font-size: 11px;
+    font-size: 12px;
     letter-spacing: .1em;
     color: var(--muted);
     white-space: nowrap;
@@ -699,17 +705,19 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 34px;
-    padding: 8px 13px;
+    min-height: 44px;
+    padding: 10px 14px;
     border: 1px solid var(--line);
     background: transparent;
     color: var(--muted);
     cursor: pointer;
     font-family: var(--sans);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 500;
     letter-spacing: .12em;
-    transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: color .18s ease, background-color .18s ease, border-color .18s ease, transform .12s ease;
   }
   .btn:hover {
     color: var(--paper);
@@ -718,9 +726,20 @@
   }
   .btn:focus-visible {
     outline: 2px solid var(--amber);
-    outline-offset: 3px;
+    outline-offset: 4px;
   }
-  .btn:active { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+  .btn[aria-pressed="true"] {
+    color: var(--amber);
+    border-color: rgba(255, 184, 0, .55);
+    background: rgba(255, 184, 0, .075);
+  }
+  .btn[aria-pressed="true"] .btn__key { opacity: 1; }
+  .btn:active {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--ink);
+    transform: scale(.96);
+  }
   .btn[disabled] {
     cursor: not-allowed;
     opacity: .55;
@@ -735,7 +754,7 @@
     font-family: var(--mono);
     font-size: 8px;
     line-height: 1;
-    opacity: .62;
+    opacity: .72;
   }
 
   .rail {
@@ -811,7 +830,7 @@
     .monitor { display: none; }
     .hero__lead { margin-top: 18px; font-size: 15px; }
     h1 { font-size: clamp(46px, 11.8vw, 82px); }
-    .hero__note { margin-top: 7px; font-size: 10px; line-height: 1.75; max-width: 32ch; }
+    .hero__note { margin-top: 7px; font-size: 11px; line-height: 1.7; max-width: 32ch; }
     .tickers { margin-bottom: 8px; padding: 8px 0; }
     .ticker--secondary { margin-top: 7px; }
     .ticker__item { padding: 7px 20px 10px; gap: 12px; }
@@ -819,7 +838,7 @@
     .footer { flex-direction: column; align-items: stretch; gap: 9px; padding-top: 10px; }
     .footer__lock { justify-content: space-between; }
     .footer__actions { width: 100%; }
-    .btn { flex: 1 1 0; min-height: 36px; }
+    .btn { flex: 1 1 0; min-height: 44px; }
     .btn__key { display: none; }
     .frame-line { inset: 7px; }
     .frame-line::before, .frame-line::after { width: 22px; height: 22px; }
@@ -827,7 +846,8 @@
 
   @media (max-width: 380px) {
     .brand__cn { display: none; }
-    .footer__lock strong { font-size: 10px; }
+    .footer__lock > span:last-child { display: none; }
+    .footer__lock strong { font-size: 11px; }
     .hero__lead { font-size: 14px; }
   }
 
@@ -843,6 +863,17 @@
     h1 { font-size: clamp(64px, 7vw, 88px); }
   }
 
+  @media (prefers-contrast: more) {
+    :root {
+      --muted: #d7d2c6;
+      --faint: #b9b4a8;
+      --line: rgba(243, 239, 228, .34);
+      --line-strong: rgba(243, 239, 228, .55);
+    }
+    .grid-bg, .scanlines, .vignette { display: none; }
+    .btn { color: var(--paper); border-color: var(--line-strong); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .live__dot,
     .status__dot,
@@ -852,8 +883,15 @@
       animation: none !important;
     }
     .btn { transition: none; }
+    .btn:active { transform: none; }
   }
 </style>
+<noscript>
+<style>
+  .ticker__track { animation: none !important; }
+  .footer__actions, .clock-wrap { display: none !important; }
+</style>
+</noscript>
 </head>
 <body>
 <div class="screen">
@@ -984,11 +1022,11 @@
       <span>保持画面开启</span>
     </div>
     <div class="footer__actions">
-      <button class="btn" id="pauseBtn" type="button" aria-pressed="false" title="暂停或继续滚动字幕（快捷键：空格）">
+      <button class="btn" id="pauseBtn" type="button" aria-pressed="false" aria-keyshortcuts="Space" title="暂停或继续滚动字幕（快捷键：空格）">
         <span class="btn__label">暂停滚动</span>
         <span class="btn__key" aria-hidden="true">SPACE</span>
       </button>
-      <button class="btn" id="fullscreenBtn" type="button" title="进入全屏显示（快捷键：F）">
+      <button class="btn" id="fullscreenBtn" type="button" aria-keyshortcuts="F" title="进入全屏显示（快捷键：F）">
         <span class="btn__label">全屏显示</span>
         <span class="btn__key" aria-hidden="true">F</span>
       </button>
@@ -1047,8 +1085,12 @@
       fullscreenBtn.setAttribute('aria-pressed', String(active));
     }
 
+    var canFullscreen = Boolean(
+      document.fullscreenEnabled && document.documentElement.requestFullscreen
+    );
+
     function toggleFullscreen() {
-      if (!document.fullscreenEnabled) return;
+      if (!canFullscreen) return;
       if (!document.fullscreenElement) {
         var request = document.documentElement.requestFullscreen();
         if (request && request.catch) request.catch(function () {});
@@ -1058,7 +1100,7 @@
       }
     }
 
-    if (document.fullscreenEnabled) {
+    if (canFullscreen) {
       fullscreenBtn.addEventListener('click', toggleFullscreen);
       document.addEventListener('fullscreenchange', updateFullscreenLabel);
     } else {
@@ -1067,14 +1109,18 @@
 
     document.addEventListener('keydown', function (event) {
       var target = event.target;
-      if (target && target.closest && target.closest('button, a, input, textarea, select')) return;
+      if (target && target.closest) {
+        if (target.closest('input, textarea, select, [contenteditable="true"], [contenteditable=""]')) return;
+      }
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
 
-      if (event.code === 'Space' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      if (event.code === 'Space') {
+        if (target && target.closest && target.closest('button, a')) return;
         event.preventDefault();
         pauseBtn.click();
       }
 
-      if (event.key && event.key.toLowerCase() === 'f' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      if (event.key && event.key.toLowerCase() === 'f') {
         event.preventDefault();
         toggleFullscreen();
       }
